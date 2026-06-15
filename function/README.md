@@ -42,7 +42,7 @@ curl -X POST http://localhost:7071/api/analise-vendas \
 func azure functionapp publish func-guiaauto
 ```
 
-A function key (`x-functions-key`) é gerada no portal e configurada no BFF como `FUNCTION_KEY`. Ver `guiaauto-setup-infra.md`, seção 4.
+A function key (`x-functions-key`) é gerada no portal e configurada no BFF como `FUNCTION_KEY`.
 
 ## Testes
 

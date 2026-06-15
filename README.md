@@ -4,7 +4,7 @@ Projeto **PJBL — Arquitetura de Software** (PUCPR). Aplicação distribuída q
 
 > **Aluno:** Leonardo Smijtink
 >
-> **Vídeo (YouTube, não listado):** *adicionado após a gravação*
+> **Vídeo (YouTube, não listado):** https://www.youtube.com/watch?v=_9EC88GPa88
 
 Este é um **monorepo**: os cinco serviços ficam em pastas próprias, com build, testes e Dockerfile independentes — coerente com a arquitetura de microservices/microfrontends que o projeto demonstra.
 
@@ -39,12 +39,12 @@ EDA: criar pedido → MS Pedidos publica "pedido.criado" (Service Bus)
 
 ## Como rodar
 
-Há um guia detalhado em [`deploy/INSTALACAO-E-EXECUCAO.md`](./deploy/INSTALACAO-E-EXECUCAO.md), com dois caminhos:
+Dois caminhos:
 
 - **Desenvolvimento (Node local):** `npm install` + `.env` + `npm run start:dev` em cada serviço, na ordem: ms-pecas → ms-pedidos → function → bff → remotes → shell.
 - **Docker Compose:** a partir de `deploy/`, `cp .env.example .env` (preencher credenciais) e `docker compose up -d` sobe os 6 containers.
 
-Antes, provisione a nuvem seguindo [`deploy/guiaauto-setup-infra.md`](./deploy/guiaauto-setup-infra.md) (MongoDB Atlas, Azure SQL, Service Bus, Function, Docker Hub, AWS API Gateway).
+Ambos exigem os serviços de nuvem provisionados (MongoDB Atlas, Azure SQL, Service Bus, Function, Docker Hub e AWS API Gateway) e os respectivos valores no `.env`.
 
 ## Testes
 
@@ -59,10 +59,8 @@ Cada serviço backend inclui **testes de arquitetura** (dependency-cruiser) que 
 
 ## Documentação
 
-- **Arc42 (PDF):** [`deploy/arc42/Arc42-GuiaAuto.pdf`](./deploy/arc42/Arc42-GuiaAuto.pdf) — 11 seções, com C4 (níveis 1-4), UML (sequência, componentes, classes), DER, fluxo EDA e Canvas.
-- **Diagramas (editáveis):** [`deploy/arc42/diagramas/`](./deploy/arc42/diagramas) — fontes Mermaid (`.mmd`) + PNG + SVG.
-- **Setup da infraestrutura:** [`deploy/guiaauto-setup-infra.md`](./deploy/guiaauto-setup-infra.md)
-- **Instalação e execução:** [`deploy/INSTALACAO-E-EXECUCAO.md`](./deploy/INSTALACAO-E-EXECUCAO.md)
+- **Arc42 (PDF):** documentação de arquitetura entregue à parte — 11 seções, com C4 (níveis 1-4), UML (sequência, componentes, classes), DER, fluxo EDA e Canvas.
+- **Diagramas (editáveis):** [`deploy/arc42/diagramas/`](./deploy/arc42/diagramas) — fontes Mermaid (`.mmd`).
 
 ## Links da entrega
 
@@ -72,6 +70,6 @@ Cada serviço backend inclui **testes de arquitetura** (dependency-cruiser) que 
 | Frontend publicado (shell) | https://delightful-sea-0f4bbf20f.7.azurestaticapps.net |
 | API Gateway (Invoke URL) | https://whek00zawi.execute-api.us-east-2.amazonaws.com |
 | Docker Hub (imagens) | https://hub.docker.com/u/leosmkk |
-| Vídeo (YouTube, não listado) | *adicionado após a gravação* |
+| Vídeo (YouTube, não listado) | https://www.youtube.com/watch?v=_9EC88GPa88 |
 
 > **Arquitetura publicada (independente de máquina local):** frontend (Azure Static Web Apps, microfrontend) → AWS API Gateway → BFF + microservices (Azure Container Instances, em um container group) → MongoDB Atlas · Azure SQL · Azure Service Bus · Azure Function.

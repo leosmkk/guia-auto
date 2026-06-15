@@ -8,6 +8,8 @@ const vazia: Peca = { nome: '', categoria: 'motor', marca: '', preco: 0, estoque
 export function CatalogoPecas() {
   const [pecas, setPecas] = useState<Peca[]>([]);
   const [form, setForm] = useState<Peca>(vazia);
+  const [atributosTexto, setAtributosTexto] = useState('');
+  const [compatTexto, setCompatTexto] = useState('');
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(true);
@@ -24,9 +26,33 @@ export function CatalogoPecas() {
   }
   useEffect(() => { recarregar(); }, []);
 
+  function parseAtributos(txt: string): Record<string, unknown> | undefined {
+    const obj: Record<string, unknown> = {};
+    txt.split('\n').forEach((linha) => {
+      const i = linha.indexOf(':');
+      if (i < 0) return;
+      const chave = linha.slice(0, i).trim();
+      const bruto = linha.slice(i + 1).trim();
+      if (!chave || bruto === '') return;
+      let valor: unknown = bruto;
+      if (bruto === 'true') valor = true;
+      else if (bruto === 'false') valor = false;
+      else if (!isNaN(Number(bruto))) valor = Number(bruto);
+      obj[chave] = valor;
+    });
+    return Object.keys(obj).length ? obj : undefined;
+  }
+
   async function salvar() {
     if (!form.nome || !form.marca) { setErro('Preencha nome e marca'); return; }
-    const dados = { ...form, preco: Number(form.preco), estoque: Number(form.estoque), imagemUrl: form.imagemUrl?.trim() || undefined };
+    const dados: Peca = {
+      ...form,
+      preco: Number(form.preco),
+      estoque: Number(form.estoque),
+      imagemUrl: form.imagemUrl?.trim() || undefined,
+      compatibilidade: compatTexto.split(',').map((s) => s.trim()).filter(Boolean),
+      atributos: parseAtributos(atributosTexto),
+    };
     try {
       if (editandoId) await atualizarPeca(editandoId, dados);
       else await criarPeca(dados);
@@ -37,12 +63,16 @@ export function CatalogoPecas() {
   function editar(p: Peca) {
     setEditandoId(p.id ?? null);
     setForm({ ...vazia, ...p });
+    setCompatTexto((p.compatibilidade ?? []).join(', '));
+    setAtributosTexto(p.atributos ? Object.entries(p.atributos).map(([k, v]) => `${k}: ${v}`).join('\n') : '');
     setErro('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function cancelarEdicao() {
     setEditandoId(null);
     setForm(vazia);
+    setCompatTexto('');
+    setAtributosTexto('');
   }
   async function excluir(id?: string) {
     if (!id) return;
@@ -70,6 +100,8 @@ export function CatalogoPecas() {
           <div><label className="ga-label">Preço (R$)</label><input className="ga-input" type="number" value={form.preco} onChange={(e) => setForm({ ...form, preco: Number(e.target.value) })} /></div>
           <div><label className="ga-label">Estoque</label><input className="ga-input" type="number" value={form.estoque} onChange={(e) => setForm({ ...form, estoque: Number(e.target.value) })} /></div>
           <div style={{ gridColumn: '1 / -1' }}><label className="ga-label">URL da imagem (opcional)</label><input className="ga-input" placeholder="https://..." value={form.imagemUrl ?? ''} onChange={(e) => setForm({ ...form, imagemUrl: e.target.value })} /></div>
+          <div style={{ gridColumn: '1 / -1' }}><label className="ga-label">Compatibilidade (separe por vírgula)</label><input className="ga-input" placeholder="Opala 4cc, Opala 6cc, Caravan" value={compatTexto} onChange={(e) => setCompatTexto(e.target.value)} /></div>
+          <div style={{ gridColumn: '1 / -1' }}><label className="ga-label">Atributos (um por linha — chave: valor)</label><textarea className="ga-input" rows={3} placeholder={'bocas: 2\nmaterial: alumínio\nrecondicionado: true'} value={atributosTexto} onChange={(e) => setAtributosTexto(e.target.value)} style={{ resize: 'vertical', fontFamily: 'inherit' }} /></div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
             <button className="ga-btn" onClick={salvar} style={{ flex: 1 }}>{editandoId ? 'Salvar alterações' : 'Adicionar peça'}</button>
             {editandoId && <button className="ga-btn ga-btn--ghost" onClick={cancelarEdicao}>Cancelar</button>}

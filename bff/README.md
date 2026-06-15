@@ -13,7 +13,7 @@ Entrada única do microfrontend no projeto **Guia Auto**. Fica atrás do AWS API
 | Padrão | Onde aparece |
 |---|---|
 | **Backend for Frontend** | Única porta de entrada do microfrontend; o frontend nunca fala com os microservices diretamente. |
-| **API Gateway** | O BFF roda atrás do AWS API Gateway (HTTP API). Ver `guiaauto-setup-infra.md` seção 6. |
+| **API Gateway** | O BFF roda atrás do AWS API Gateway (HTTP API), ponto de entrada externo. |
 | **Agregação** | `GET /api/aggregated-data` consulta MS Peças + MS Pedidos em paralelo, envia o consolidado à Azure Function e retorna um JSON único. |
 | **Clean Architecture (pragmática)** | O BFF não tem domínio próprio (é orquestração). O slice `aggregated-data` tem use case isolado e testável; os clients HTTP são os adaptadores de infraestrutura em `shared/http`. |
 | **Vertical Slice** | Cada responsabilidade em seu módulo: `pecas` e `pedidos` (proxy) e `aggregated-data` (agregação). |
