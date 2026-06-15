@@ -36,3 +36,7 @@ export async function atualizarStatus(id: number, status: string): Promise<Pedid
   if (!r.ok) throw new Error('Transição de status não permitida');
   return r.json();
 }
+export async function cancelarPedido(id: number): Promise<void> {
+  const r = await fetch(`${bff}/pedidos/${id}`, { method: 'DELETE' });
+  if (!r.ok) throw new Error('Não foi possível cancelar o pedido');
+}

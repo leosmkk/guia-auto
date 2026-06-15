@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { cores } from '../../estilo';
-import { atualizarStatus, criarPedido, listarPecas, listarPedidos, Peca, Pedido } from './api';
+import { atualizarStatus, cancelarPedido, criarPedido, listarPecas, listarPedidos, Peca, Pedido } from './api';
 
 const PROXIMO: Record<string, string | null> = {
   CRIADO: 'PAGO', PAGO: 'ENVIADO', ENVIADO: 'ENTREGUE', ENTREGUE: null, CANCELADO: null,
 };
+const CANCELAVEL = ['CRIADO', 'PAGO'];
 const CORES_STATUS: Record<string, string> = {
   CRIADO: cores.acoClaro, PAGO: cores.ambar, ENVIADO: cores.ambarClaro, ENTREGUE: cores.verde, CANCELADO: cores.vermelho,
 };
@@ -45,6 +46,10 @@ export function GestaoPedidos() {
     const proximo = PROXIMO[p.status ?? 'CRIADO'];
     if (!proximo || !p.id) return;
     try { await atualizarStatus(p.id, proximo); recarregar(); } catch (e) { setErro((e as Error).message); }
+  }
+  async function cancelar(p: Pedido) {
+    if (!p.id || !confirm(`Cancelar o pedido #${p.id}?`)) return;
+    try { await cancelarPedido(p.id); recarregar(); } catch (e) { setErro((e as Error).message); }
   }
 
   return (
@@ -92,6 +97,11 @@ export function GestaoPedidos() {
                 {PROXIMO[p.status ?? 'CRIADO'] && (
                   <button className="ga-btn ga-btn--ghost" style={{ fontSize: 11, padding: '5px 10px' }} onClick={() => avancar(p)}>
                     → {PROXIMO[p.status ?? 'CRIADO']}
+                  </button>
+                )}
+                {CANCELAVEL.includes(p.status ?? 'CRIADO') && (
+                  <button className="ga-btn ga-btn--danger" style={{ fontSize: 11, padding: '5px 10px' }} onClick={() => cancelar(p)}>
+                    Cancelar
                   </button>
                 )}
               </div>
