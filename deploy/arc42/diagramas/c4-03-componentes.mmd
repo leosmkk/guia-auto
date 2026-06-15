@@ -1,0 +1,21 @@
+C4Component
+    title C4 Nível 3 — Componentes do MS Pedidos (Clean Architecture)
+    Container_Boundary(ms, "MS Pedidos") {
+        Component(ctrl, "PedidosController", "Presentation", "Rotas REST + Swagger")
+        Component(uc, "Use Cases", "Application", "criar, listar, buscar, status, cancelar")
+        Component(dom, "Domínio", "Domain", "Pedido, ItemPedido, máquina de estados")
+        Component(portRepo, "PedidoRepository", "Domain (porta)", "Interface")
+        Component(portEv, "PedidoEventos", "Domain (porta)", "Interface")
+        Component(repo, "PedidoSqlRepository", "Infra", "Adaptador TypeORM")
+        Component(pub, "ServiceBusPublisher", "Infra", "Adaptador Service Bus")
+    }
+    ContainerDb_Ext(sql, "Azure SQL", "")
+    ContainerQueue_Ext(sb, "Service Bus", "")
+    Rel(ctrl, uc, "Invoca")
+    Rel(uc, dom, "Usa regras")
+    Rel(uc, portRepo, "Depende")
+    Rel(uc, portEv, "Depende")
+    Rel(repo, portRepo, "Implementa")
+    Rel(pub, portEv, "Implementa")
+    Rel(repo, sql, "SQL")
+    Rel(pub, sb, "AMQP")

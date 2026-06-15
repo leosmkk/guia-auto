@@ -1,0 +1,37 @@
+classDiagram
+    class Pedido {
+        +number id
+        +string cliente
+        +StatusPedido status
+        +ItemPedido[] itens
+        +Date criadoEm
+        +get total() number
+        +alterarStatus(novo) void
+        +cancelar() void
+    }
+    class ItemPedido {
+        +number id
+        +string pecaId
+        +string nomePeca
+        +number quantidade
+        +number precoUnitario
+        +get subtotal() number
+    }
+    class PedidoRepository {
+        <<interface>>
+        +criar(pedido) Promise~Pedido~
+        +listar() Promise~Pedido[]~
+        +buscarPorId(id) Promise~Pedido~
+        +salvar(pedido) Promise~Pedido~
+    }
+    class PedidoEventos {
+        <<interface>>
+        +publicarPedidoCriado(evento) Promise~void~
+    }
+    class CriarPedidoUseCase {
+        +executar(dto) Promise~Pedido~
+    }
+    Pedido "1" *-- "1..*" ItemPedido
+    CriarPedidoUseCase ..> PedidoRepository
+    CriarPedidoUseCase ..> PedidoEventos
+    CriarPedidoUseCase ..> Pedido

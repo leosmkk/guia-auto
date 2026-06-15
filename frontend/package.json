@@ -1,0 +1,14 @@
+{
+  "name": "guiaauto-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guia Auto — Microfrontend (shell + 2 remotes via Module Federation).",
+  "workspaces": ["shell", "remote-catalogo", "remote-pedidos"],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "preview:catalogo": "npm run preview -w remote-catalogo",
+    "preview:pedidos": "npm run preview -w remote-pedidos",
+    "preview:shell": "npm run preview -w shell",
+    "dev": "echo 'Para Module Federation, use build+preview: veja README'"
+  }
+}

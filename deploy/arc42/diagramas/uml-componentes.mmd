@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph Frontend["Microfrontend"]
+        SH[Shell host]
+        RC[Remote Catálogo]
+        RP[Remote Pedidos]
+    end
+    GW[AWS API Gateway]
+    BFF[BFF NestJS]
+    subgraph Microservices
+        MP[MS Peças]
+        MD[MS Pedidos]
+    end
+    FUNC[Azure Function]
+    MONGO[(MongoDB Atlas)]
+    SQL[(Azure SQL)]
+    SB{{Service Bus}}
+
+    SH -.federa.-> RC
+    SH -.federa.-> RP
+    SH --> GW
+    RC --> GW
+    RP --> GW
+    GW --> BFF
+    BFF --> MP
+    BFF --> MD
+    BFF --> FUNC
+    MP --> MONGO
+    MD --> SQL
+    MD -- pedido.criado --> SB
+    SB --> MP

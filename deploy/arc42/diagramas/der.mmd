@@ -1,0 +1,31 @@
+erDiagram
+    PEDIDO ||--|{ ITEM_PEDIDO : "contém"
+    ITEM_PEDIDO }o..|| PECA : "referencia lógica (sem FK, cross-service)"
+    PEDIDO {
+        int id PK
+        nvarchar cliente
+        nvarchar status "CHECK enum"
+        decimal total
+        datetime2 criado_em
+        datetime2 atualizado_em
+    }
+    ITEM_PEDIDO {
+        int id PK
+        int pedido_id FK
+        nvarchar peca_id "ObjectId Mongo"
+        nvarchar nome_peca "snapshot"
+        int quantidade
+        decimal preco_unitario "snapshot"
+        decimal subtotal
+    }
+    PECA {
+        objectid _id PK "MongoDB"
+        string nome
+        string categoria
+        string marca
+        number preco
+        number estoque
+        string imagemUrl
+        array compatibilidade
+        object atributos "flexível"
+    }

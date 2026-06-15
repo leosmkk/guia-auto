@@ -1,0 +1,9 @@
+flowchart LR
+    A[POST /pedidos] --> B[CriarPedidoUseCase]
+    B --> C[(Azure SQL<br/>persiste pedido)]
+    B --> D[ServiceBusPublisher]
+    D --> E{{Fila pedido-criado}}
+    E --> F[ServiceBusConsumer<br/>MS Peças]
+    F --> G[BaixarEstoqueUseCase]
+    G --> H[(MongoDB<br/>estoque -= qtd)]
+    style E fill:#e8a33d,color:#16181d

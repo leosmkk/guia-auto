@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor U as Usuário
+    participant S as Shell
+    participant G as API Gateway
+    participant B as BFF
+    participant MP as MS Peças
+    participant MD as MS Pedidos
+    participant F as Azure Function
+    participant SB as Service Bus
+
+    U->>S: Acessa painel
+    S->>G: GET /aggregated-data
+    G->>B: roteia
+    par Consulta paralela
+        B->>MP: GET /pecas
+        MP-->>B: peças (MongoDB)
+    and
+        B->>MD: GET /pedidos
+        MD-->>B: pedidos (Azure SQL)
+    end
+    B->>F: POST análise (peças+pedidos)
+    F-->>B: resumo + recomendação
+    B-->>S: JSON agregado único
+
+    Note over U,SB: Fluxo Event-Driven (criar pedido)
+    U->>S: Cria pedido
+    S->>B: POST /pedidos
+    B->>MD: POST /pedidos
+    MD->>MD: persiste (Azure SQL)
+    MD->>SB: publica pedido.criado
+    MD-->>B: 201 Created
+    SB-->>MP: entrega pedido.criado
+    MP->>MP: baixa estoque

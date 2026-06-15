@@ -1,0 +1,31 @@
+# Dependências e builds
+node_modules/
+dist/
+*/node_modules/
+*/dist/
+*/*/node_modules/
+*/*/dist/
+
+# Variáveis de ambiente (nunca commitar credenciais)
+.env
+*/.env
+*/*/.env
+local.settings.json
+*/local.settings.json
+
+# Logs e temporários
+*.log
+.DS_Store
+coverage/
+
+# Config de deploy e instalador (fora do repo)
+deploy/aci-*.yaml
+awscliv2.zip
+/aws/
+
+# Arc42: PDF/docx/exports fora do git (.mmd ficam versionados)
+deploy/arc42/*.pdf
+deploy/arc42/*.docx
+deploy/arc42/package.json
+deploy/arc42/diagramas/*.png
+deploy/arc42/diagramas/*.svg

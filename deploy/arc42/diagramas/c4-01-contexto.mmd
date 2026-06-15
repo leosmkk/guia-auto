@@ -1,0 +1,13 @@
+C4Context
+    title C4 Nível 1 — Contexto do Sistema Guia Auto
+    Person(usuario, "Usuário", "Cliente/operador do marketplace de peças")
+    System(guiaauto, "Guia Auto", "Marketplace de peças automotivas")
+    System_Ext(atlas, "MongoDB Atlas", "Banco de catálogo (nuvem)")
+    System_Ext(azuresql, "Azure SQL", "Banco de pedidos (nuvem)")
+    System_Ext(function, "Azure Function", "Análise de vendas serverless")
+    System_Ext(servicebus, "Azure Service Bus", "Mensageria de eventos")
+    Rel(usuario, guiaauto, "Usa", "HTTPS")
+    Rel(guiaauto, atlas, "Lê/escreve peças", "TLS")
+    Rel(guiaauto, azuresql, "Lê/escreve pedidos", "TLS")
+    Rel(guiaauto, function, "Solicita análise", "HTTPS")
+    Rel(guiaauto, servicebus, "Publica/consome eventos", "AMQP")

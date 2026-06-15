@@ -1,0 +1,32 @@
+C4Container
+    title C4 Nível 2 — Containers do Guia Auto
+    Person(usuario, "Usuário", "Navegador")
+    System_Boundary(guiaauto, "Guia Auto") {
+        Container(gateway, "AWS API Gateway", "HTTP API", "Entrada externa, throttling e CORS")
+        Container(shell, "Shell", "React + Module Federation", "Host do microfrontend")
+        Container(rcat, "Remote Catálogo", "React", "Microfrontend de peças")
+        Container(rped, "Remote Pedidos", "React", "Microfrontend de pedidos")
+        Container(bff, "BFF", "NestJS", "Backend for Frontend; agrega e faz proxy")
+        Container(mspecas, "MS Peças", "NestJS", "Catálogo; Clean Arch + Vertical Slice")
+        Container(mspedidos, "MS Pedidos", "NestJS", "Pedidos; publica pedido.criado")
+        Container(func, "Azure Function", "Node serverless", "Análise de vendas")
+    }
+    ContainerDb_Ext(mongo, "MongoDB Atlas", "guiaauto_pecas")
+    ContainerDb_Ext(sql, "Azure SQL", "guiaauto_pedidos")
+    ContainerQueue_Ext(sb, "Service Bus", "fila pedido-criado")
+
+    Rel(usuario, gateway, "HTTPS")
+    Rel(gateway, bff, "Roteia")
+    Rel(usuario, shell, "Carrega SPA")
+    Rel(shell, rcat, "Federa em runtime")
+    Rel(shell, rped, "Federa em runtime")
+    Rel(shell, bff, "GET /aggregated-data")
+    Rel(rcat, bff, "CRUD peças")
+    Rel(rped, bff, "CRUD pedidos")
+    Rel(bff, mspecas, "HTTP")
+    Rel(bff, mspedidos, "HTTP")
+    Rel(bff, func, "HTTP")
+    Rel(mspecas, mongo, "Mongoose")
+    Rel(mspedidos, sql, "TypeORM")
+    Rel(mspedidos, sb, "Publica pedido.criado")
+    Rel(sb, mspecas, "Consome pedido.criado")

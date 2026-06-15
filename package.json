@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@nestjs/swagger": "^11.4.4",
+    "docker": "^1.0.0",
+    "mongodb": "^7.3.0"
+  }
+}

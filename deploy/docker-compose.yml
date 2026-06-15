@@ -1,0 +1,78 @@
+# Guia Auto — orquestração local dos 5 serviços (monorepo).
+# Builda cada serviço a partir da sua pasta. As credenciais de nuvem vêm do .env ao lado.
+services:
+  ms-pecas:
+    build: ../ms-pecas
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-ms-pecas:v1
+    container_name: guiaauto-ms-pecas
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      MONGODB_URI: ${MONGODB_URI}
+      SERVICE_BUS_CONNECTION_STRING: ${SERVICE_BUS_CONNECTION_STRING}
+      SERVICE_BUS_QUEUE: pedido-criado
+    restart: unless-stopped
+
+  ms-pedidos:
+    build: ../ms-pedidos
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-ms-pedidos:v1
+    container_name: guiaauto-ms-pedidos
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      SQL_HOST: ${SQL_HOST}
+      SQL_PORT: 1433
+      SQL_USER: ${SQL_USER}
+      SQL_PASSWORD: ${SQL_PASSWORD}
+      SQL_DATABASE: ${SQL_DATABASE}
+      SQL_SYNCHRONIZE: "true"
+      SERVICE_BUS_CONNECTION_STRING: ${SERVICE_BUS_CONNECTION_STRING}
+      SERVICE_BUS_QUEUE: pedido-criado
+    restart: unless-stopped
+
+  bff:
+    build: ../bff
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-bff:v1
+    container_name: guiaauto-bff
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      PECAS_URL: http://ms-pecas:3001
+      PEDIDOS_URL: http://ms-pedidos:3002
+      FUNCTION_URL: ${FUNCTION_URL}
+      FUNCTION_KEY: ${FUNCTION_KEY}
+    depends_on:
+      - ms-pecas
+      - ms-pedidos
+    restart: unless-stopped
+
+  remote-catalogo:
+    build: ../frontend/remote-catalogo
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-remote-catalogo:v1
+    container_name: guiaauto-remote-catalogo
+    ports:
+      - "5001:80"
+    restart: unless-stopped
+
+  remote-pedidos:
+    build: ../frontend/remote-pedidos
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-remote-pedidos:v1
+    container_name: guiaauto-remote-pedidos
+    ports:
+      - "5002:80"
+    restart: unless-stopped
+
+  shell:
+    build: ../frontend/shell
+    image: ${DOCKERHUB_USER:-guiaauto}/guiaauto-shell:v1
+    container_name: guiaauto-shell
+    ports:
+      - "5000:80"
+    depends_on:
+      - bff
+      - remote-catalogo
+      - remote-pedidos
+    restart: unless-stopped
