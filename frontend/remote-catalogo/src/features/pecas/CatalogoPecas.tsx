@@ -88,9 +88,9 @@ export function CatalogoPecas() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
           {pecas.map((p) => (
             <div key={p.id} className="ga-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ height: 140, background: cores.grafite, borderBottom: `1px solid ${cores.aco}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <div style={{ height: 210, background: cores.grafite, borderBottom: `1px solid ${cores.aco}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                 {p.imagemUrl ? (
-                  <img src={p.imagemUrl} alt={p.nome} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  <img src={p.imagemUrl} alt={p.nome} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 8 }}
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; (e.currentTarget.parentElement as HTMLElement).dataset.fallback = '1'; }} />
                 ) : (
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke={cores.aco} strokeWidth="1.5" aria-hidden>
